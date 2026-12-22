@@ -1,0 +1,11 @@
+Package: glinet-app-sidestore-loopback
+Version: 1.0.0-5
+Architecture: all
+Depends: gl-sdk4-ui-core, gl-oui-rpc, nftables
+Conflicts: luci-app-sidestore-loopback
+Description: SideStore Loopback for GL.iNet Admin Panel
+Filename: glinet-app-sidestore-loopback_1.0.0-5_all.ipk
+Size: 4983
+Installed-Size: 6771
+SHA256sum: d4f4308e8f4edc21752b5d8196e007ba552e0f64929a4b808c873cdccfabb8d3
+

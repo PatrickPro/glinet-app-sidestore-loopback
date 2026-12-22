@@ -6,6 +6,8 @@ This third-party port was tested with BariStore on a **Beryl AX (GL-MT3000)** ru
 
 ## Install from a signed feed
 
+**Feed URL** [https://patrickpro.github.io/glinet-app-sidestore-loopback](https://patrickpro.github.io/glinet-app-sidestore-loopback/) · [Release downloads](https://github.com/PatrickPro/glinet-app-sidestore-loopback/releases)
+
 ### 1. Import the feed key once
 
 On this firmware, **Manage Sources** accepts a feed name and URL. Adding the feed requires a one-time public key import over SSH. Feed verification checks the index signature against the router's trusted keys. [GL.iNet Plug-ins guide](https://docs.gl-inet.com/router/en/4/interface_guide/plugins/) · [OpenWrt feed verification](https://lxr.openwrt.org/source/opkg-lede/libopkg/opkg_cmd.c)
@@ -16,10 +18,10 @@ Connect to the router from your computer. Replace `192.168.8.1` if you changed i
 ssh root@192.168.8.1
 ```
 
-On the router, set `FEED_URL` to the HTTPS directory published for this release. The current feed key has fingerprint **`fc16254ea0dd98ee`**. The fingerprint check must pass before the key is imported.
+The feed key has fingerprint **`fc16254ea0dd98ee`**. The fingerprint check must pass before the key is imported.
 
 ```sh
-FEED_URL='https://OWNER.github.io/REPOSITORY/sidestore-feed'
+FEED_URL='https://patrickpro.github.io/glinet-app-sidestore-loopback'
 wget -O /tmp/sidestore-feed.pub "$FEED_URL/sidestore-feed.pub" &&
   [ "$(usign -F -p /tmp/sidestore-feed.pub)" = 'fc16254ea0dd98ee' ] &&
   opkg-key add /tmp/sidestore-feed.pub &&
@@ -60,7 +62,7 @@ Build the native IPK with Python 3.
 python3 scripts/build-ipk.py
 ```
 
-To host the signed feed on GitHub Pages, publish `Packages`, `Packages.gz`, `Packages.sig`, `sidestore-feed.pub`, and the IPK named in the index together in a `sidestore-feed/` directory. Add `.nojekyll` at the root of the Pages publishing source to serve the files as static assets. Use the resulting directory URL for **Manage Sources**. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+GitHub Pages serves the feed from `docs/` on `main`. For an update, publish `Packages`, `Packages.gz`, `Packages.sig`, `sidestore-feed.pub`, and the IPK named in the index together in that directory. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 
 The feed public key is intended for distribution. Keep the private signing key offline or in a restricted local directory outside the repository and web root. Sign `Packages` locally using OpenWrt's `usign`, keep `Packages.gz` synchronized with it, and verify the signature before uploading an update. [OpenWrt signing-key guide](https://openwrt.org/docs/guide-user/security/keygen)
 
