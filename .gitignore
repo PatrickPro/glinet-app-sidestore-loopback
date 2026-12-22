@@ -1,0 +1,7 @@
+/dist/
+/.sidestore-feed-signing/
+/usign.sec
+/.env
+/.env.*
+.DS_Store
+__pycache__/
